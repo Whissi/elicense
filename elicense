@@ -11,16 +11,10 @@ MY_PV = "git.unknown"
 import sys
 import argparse
 
-import portage.proxy.lazyimport
-import portage.proxy as proxy
-proxy.lazyimport.lazyimport(globals(),
-	'_emerge.RootConfig:RootConfig',
-	'portage.package.ebuild.config:best_from_dict,' + \
-		'config',
-	'portage.package.ebuild._config.LocationsManager:LocationsManager',
-	'portage.package.ebuild._config.LicenseManager:LicenseManager',
-	'portage.repository.config:load_repository_config',
-)
+import portage
+from portage.package.ebuild.config import config
+from portage.package.ebuild._config.LocationsManager import LocationsManager
+from portage.package.ebuild._config.LicenseManager import LicenseManager
 
 def main(argv):
 	opts = process_args(argv)
